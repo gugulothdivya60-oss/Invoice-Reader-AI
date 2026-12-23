@@ -1,69 +1,139 @@
-# Invoice Reader AI
+# The Invoice That Almost Got Paid: Invoice Reader AI
 
-A Streamlit application for extracting key information from supplier invoice PDFs, checking basic calculations, detecting duplicate submissions, and supporting a human review workflow.
+The problem, in my words
 
-## Overview
+The accounts team receives many supplier invoices in PDF format. Manually entering invoice details can lead to mistakes and duplicate payments.
 
-Invoice Reader AI brings common first-stage invoice checks into one interface. A user uploads a PDF, reviews the extracted information, checks validation results, and can send the invoice for human approval.
+I built Invoice Reader AI to reduce manual work by extracting invoice information, checking basic calculations, identifying possible duplicate submissions, and supporting human review before an approval decision.
 
-This application is a review assistant. It does not prove that an invoice is genuine and does not initiate or release payments.
+The application is designed as an invoice review assistant, not an automatic payment system.
 
-## Key Features
+# Questions I asked (and the answers), and questions I'd still ask
 
-- Upload supplier invoice PDFs and extract available text.
-- Identify vendor, invoice number, dates, line items, quantities, prices, and totals where present.
-- Check line-item amounts and compare subtotal, tax, and total values.
-- Check for previously submitted invoices to help prevent duplicate records.
-- Save invoices for human review, add review notes, and record approval or rejection.
-- Store invoice records and review status in a local SQLite database.
+# I submitted these questions to the hiring team:
 
-## Technology
+1. Should the system support only PDF invoices, or scanned images too?
+2. How should duplicate invoices be identified: invoice number only, or vendor + invoice number?
+3. Should the system support different currencies?
+4. What should happen when extracted invoice details are incomplete?
+5. Should a human approve every invoice before payment?
 
-- Python — application logic and data processing
-- Streamlit — user interface
-- SQLite — local data storage
-- pandas — tabular data handling
-- pypdf — PDF text extraction
-- PyMuPDF / fitz — PDF handling support, where used
-- pytesseract and Pillow — OCR-related Python dependencies; OCR also requires the separate Tesseract engine
+The questions were submitted, and the answers were pending at the time of development.
 
-## Run the Application
+# Additional questions I would ask:
 
-Open Command Prompt in the project folder and run:
+- What invoice formats and languages are commonly received?
+- What level of extraction accuracy is required?
+- Who can approve or reject an invoice?
+- How long should invoice records be retained?
 
-```bash
+# Assumptions I made
+
+- PDF invoices are the primary input format.
+- Vendor name and invoice number together are used for duplicate identification.
+- Incomplete or inconsistent information should be reviewed by a human.
+- Basic arithmetic checks can help identify possible invoice errors.
+- Human approval is recorded in the application.
+- The application does not initiate payments.
+- SQLite is suitable for this small prototype.
+
+# What I built and how to run it
+
+Invoice Reader AI is a Python application built using Streamlit.
+
+# Main features
+
+- Upload supplier invoice PDFs.
+- Extract available invoice text and key information.
+- Identify vendor, invoice number, dates, line items, quantities, prices and totals where available.
+- Check line-item calculations and invoice totals.
+- Identify possible duplicate invoices.
+- Save invoice records for human review.
+- Add review notes and record approval or rejection decisions.
+- Store invoice information using SQLite.
+
+# Technologies used
+
+- Python
+- Streamlit
+- SQLite
+- pandas
+- pypdf
+- PyMuPDF / fitz, where used
+- pytesseract and Pillow for OCR-related support, where configured
+
+# Installation
+
 python -m pip install -r requirements.txt
+
+# Run the application
+
 python -m streamlit run app.py
-```
 
-Open the local address shown in the terminal.
+Open the local URL displayed in the terminal.
 
-## Typical Workflow
+# How I checked it works
 
-1. Upload a supplier invoice PDF.
-2. Review the extracted vendor, invoice, date, item, and amount fields.
-3. Check calculation and validation results.
-4. Check whether the invoice appears to be a duplicate.
-5. Save it as **Pending Review** if a person needs to check it.
-6. Add review notes and record an approval or rejection decision.
+Testing includes:
 
-## Project Files
+- PDF upload and text extraction.
+- Checking extracted invoice fields.
+- Verifying subtotal, tax and total calculations.
+- Checking duplicate invoice submissions.
+- Checking human review and approval workflow.
+- Checking database record storage.
 
-- `app.py` — main Streamlit application
-- `requirements.txt` — Python package dependencies
-- `README.md` — project overview and run instructions
-- `questions` — challenge questions or working notes
-- `assumptions` — assumptions made during development and testing
-- `invoices.db` — local SQLite database created by the application, if present
+# Verification log
 
-## Notes and Limitations
+The following table should be completed with actual test results before submission.
+--------------------------------------------------------------------------
+Test| Scenario                        |                    Actual result
+-------------------------------------------------------------------------
+1   |    Standard invoice PDF         |                    [Add result]
+2   | Invoice with multiple line items|                    [Add result]
+3   | Duplicate invoice submission    |                    [Add result]
+4   | Invoice with missing information|                    [Add result]
+5   | Messy or scanned invoice        |                    [Add result]
+--------------------------------------------------------------------------
 
-- Extraction quality depends on the structure and readability of the PDF.
-- Scanned or image-only PDFs may need OCR. The pytesseract package alone is not enough; the separate Tesseract OCR engine must be installed and configured.
-- Rule-based checks can flag inconsistencies, but cannot confirm that a supplier, invoice, or transaction is legitimate.
-- Human approval records a review decision only; the application does not make payments.
-- Use fictional or authorised sample documents for testing. Do not publish confidential invoices, database files, credentials, or personal information in a public repository.
+For each test, record what the application extracted, any errors, and how the result was checked.
 
-## Possible Future Improvements
+# How I used AI tools
 
-Support for more invoice layouts, a complete OCR setup, clearer field-level confidence indicators, and exportable review reports.
+I used ChatGPT as a development assistant during this challenge.
+
+AI assistance included:
+
+- Understanding the challenge requirements.
+- Planning application features.
+- Developing and improving Python code.
+- Debugging application issues.
+- Reviewing database and duplicate detection logic.
+- Improving documentation and testing plans.
+
+I reviewed and tested the implementation myself. I take responsibility for the code and its behaviour.
+
+AI conversation transcripts will be included with the submission as requested.
+
+# What I'd do next with more time
+
+- Improve OCR support for scanned invoices.
+- Support more invoice layouts and formats.
+- Add field-level extraction confidence indicators.
+- Improve validation and error reporting.
+- Add user authentication and role-based approval.
+- Provide downloadable verification reports.
+- Improve database security and deployment readiness.
+
+# Demo
+
+[Add your 3–5 minute demo video link here.]
+
+# Limitations
+
+- Extraction quality depends on PDF structure and readability.
+- Scanned documents require a properly configured OCR engine.
+- Rule-based checks cannot prove that an invoice is genuine.
+- Human approval is a recorded review decision, not a payment instruction.
+
+This project is a prototype developed for the Associate Developer — Early Careers challenge.
