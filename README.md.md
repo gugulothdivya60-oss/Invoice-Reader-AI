@@ -8,7 +8,7 @@ I built Invoice Reader AI to reduce manual work by extracting invoice informatio
 
 The application is designed as an invoice review assistant, not an automatic payment system.
 
-# Questions I asked (and the answers), and questions I'd still ask
+# Questions I asked (and the answers), and questions I'd still ask 
 
 # I submitted these questions to the hiring team:
 
