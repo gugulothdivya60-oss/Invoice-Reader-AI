@@ -127,7 +127,7 @@ AI conversation transcripts will be included with the submission as requested.
 
 # Demo
 
-[Add your 3–5 minute demo video link here.]
+[https://drive.google.com/file/d/1K-qLmG6RTcKRpNUyds75iQsz_KWb96_H/view?usp=sharing]
 
 # Limitations
 
